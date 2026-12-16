@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+from app.routers import auth, orders, stores
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -24,7 +25,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 app.include_router(auth.router)
+app.include_router(stores.router)
+app.include_router(orders.router)
 
 
 @app.get("/health")
