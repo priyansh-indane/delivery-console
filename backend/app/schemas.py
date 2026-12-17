@@ -68,3 +68,10 @@ class OrderOut(BaseModel):
     delivered_at: datetime | None = None
     cancelled_at: datetime | None = None
     store: StoreOut
+    
+class RiderOut(BaseModel):
+    id: int
+    name: str
+    lat: float
+    lng: float
+    active_orders: list[OrderOut] = []
