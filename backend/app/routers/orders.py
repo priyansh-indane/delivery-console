@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
+from app.services.assignment import try_assign
 
 from app.db import get_db
 from app.models import Order, OrderStatus, Rider, Role, Store, User
@@ -78,9 +79,12 @@ def get_order(order_id: int, db: Session = Depends(get_db), user: User = Depends
 
 @router.post("/{order_id}/accept", response_model=OrderOut)
 def accept_order(order_id: int, db: Session = Depends(get_db), _: User = Depends(admin_only)):
-    return _change_status(db, order_id, OrderStatus.ACCEPTED)
+    _change_status(db, order_id, OrderStatus.ACCEPTED)
+    try_assign(db, order_id)  # if no rider is free, the order stays 'accepted'
+    return _load(db, order_id)
 
 
 @router.post("/{order_id}/cancel", response_model=OrderOut)
 def cancel_order(order_id: int, db: Session = Depends(get_db), _: User = Depends(admin_only)):
     return _change_status(db, order_id, OrderStatus.CANCELLED)
+
