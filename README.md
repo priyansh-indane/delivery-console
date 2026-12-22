@@ -1,5 +1,7 @@
 # Delivery Management Console
 
+<img src="docs/dashboard.png" alt="Delivery Console dashboard" width="700">
+
 A full-stack delivery operations dashboard for managing orders, stores, riders,
 and live delivery movement. Administrators can create and track orders, while
 riders can view their assigned work and current position.
